@@ -1,0 +1,19 @@
+{
+ "python": "3.12.12",
+ "platform": "Linux-6.6.87.1-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+ "nvidia_smi": "NVIDIA GeForce RTX 5080 Laptop GPU, 16303 MiB, 616.87",
+ "torch_version": "2.11.0+cu128",
+ "cuda_available": true,
+ "device": {
+  "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "capability": "12.0",
+  "total_memory_mib": 16275,
+  "multi_processor_count": 60
+ },
+ "matmul_fp16_4096": {
+  "rounds": 50,
+  "elapsed_s": 0.1075503089959966,
+  "tflops": 63.895192284903594
+ },
+ "peak_memory_mib": 104
+}

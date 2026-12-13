@@ -1,0 +1,74 @@
+{
+ "record_type": "prereq-input-length-sweep/v1",
+ "identity": {
+  "config": {
+   "model": "tiny-random-decoder (教学用随机权重)",
+   "layers": 4,
+   "d_model": 256,
+   "heads": 4,
+   "vocab": 512,
+   "max_seq": 256,
+   "dtype": "float32",
+   "device": "cpu",
+   "prompt_len": 64,
+   "new_tokens": 32,
+   "concurrency": 1,
+   "warmup_requests": 3,
+   "measured_requests": 10,
+   "seed": 20261213,
+   "torch_threads": 8,
+   "sampling": "greedy argmax",
+   "timing_protocol": "client-perf-counter-ns"
+  },
+  "torch_version": "2.11.0+cpu",
+  "python_version": "3.12.12",
+  "quality_note": "随机权重教学模型，仅测量真实 CPU 执行时间",
+  "protocol": "同一模型实例，仅输入长度不同；输出固定 32；预热 3 + 测量 10；单并发"
+ },
+ "cases": [
+  {
+   "prompt_len": 32,
+   "new_tokens": 32,
+   "requests": 10,
+   "ttft_ms_mean": 0.8450764,
+   "ttft_ms_p95": 1.12599,
+   "tpot_ms_mean": 0.37919118387096773,
+   "e2e_ms_mean": 12.605803,
+   "kv_positions_final": 63,
+   "output_token_throughput_per_s": 2536.259294151905
+  },
+  {
+   "prompt_len": 64,
+   "new_tokens": 32,
+   "requests": 10,
+   "ttft_ms_mean": 1.3659749,
+   "ttft_ms_p95": 1.657459,
+   "tpot_ms_mean": 0.40493189032258065,
+   "e2e_ms_mean": 13.9244266,
+   "kv_positions_final": 95,
+   "output_token_throughput_per_s": 2296.3890502142062
+  },
+  {
+   "prompt_len": 128,
+   "new_tokens": 32,
+   "requests": 10,
+   "ttft_ms_mean": 2.4449572,
+   "ttft_ms_p95": 3.022441,
+   "tpot_ms_mean": 0.46694956774193547,
+   "e2e_ms_mean": 16.9262872,
+   "kv_positions_final": 159,
+   "output_token_throughput_per_s": 1879.2972701433566
+  },
+  {
+   "prompt_len": 192,
+   "new_tokens": 32,
+   "requests": 10,
+   "ttft_ms_mean": 3.6485539,
+   "ttft_ms_p95": 4.267299,
+   "tpot_ms_mean": 0.5213336870967742,
+   "e2e_ms_mean": 19.8150891,
+   "kv_positions_final": 223,
+   "output_token_throughput_per_s": 1605.7003647508948
+  }
+ ]
+}

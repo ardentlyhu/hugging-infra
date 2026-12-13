@@ -1,0 +1,332 @@
+{
+ "identity": {
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "capability": [
+   12,
+   0
+  ],
+  "seed": 20261213
+ },
+ "part_a_single_layer": {
+  "config": {
+   "batch": 1,
+   "seq": 8,
+   "dim": 64,
+   "heads": 4,
+   "dtype": "float32"
+  },
+  "trace": [
+   {
+    "step": "ln1",
+    "shape": [
+     1,
+     8,
+     64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "qkv_projection",
+    "shape": [
+     1,
+     8,
+     192
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "q_k_v_split",
+    "shape": [
+     1,
+     4,
+     8,
+     16
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "qk_scores",
+    "shape": [
+     1,
+     4,
+     8,
+     8
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "softmax_attn",
+    "shape": [
+     1,
+     4,
+     8,
+     16
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "merge_heads",
+    "shape": [
+     1,
+     8,
+     64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "out_projection",
+    "shape": [
+     1,
+     8,
+     64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "residual_1",
+    "shape": [
+     1,
+     8,
+     64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "ln2",
+    "shape": [
+     1,
+     8,
+     64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "ffn_expand_gelu",
+    "shape": [
+     1,
+     8,
+     256
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "ffn_contract",
+    "shape": [
+     1,
+     8,
+     64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   },
+   {
+    "step": "residual_2_output",
+    "shape": [
+     1,
+     8,
+     64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+   }
+  ],
+  "explicit_vs_sdpa_max_abs_diff": 4.863739013671875e-05,
+  "consistent": true
+ },
+ "part_b_attention": [
+  {
+   "shape": [
+    1,
+    4,
+    256,
+    64
+   ],
+   "dtype": "float16",
+   "max_abs_diff": 0.001953125,
+   "consistent": true,
+   "explicit": {
+    "median_ms": 0.09967999905347824,
+    "p95_ms": 0.3905920088291168,
+    "repeats": 20
+   },
+   "explicit_peak_kib": 11584,
+   "sdpa": {
+    "median_ms": 0.022991999983787537,
+    "p95_ms": 0.04387199878692627,
+    "repeats": 20
+   },
+   "sdpa_peak_kib": 10117,
+   "speedup_median": 4.335420977895185,
+   "flash_backend": "ok",
+   "flash_vs_default_diff": 0.0
+  },
+  {
+   "shape": [
+    1,
+    8,
+    512,
+    64
+   ],
+   "dtype": "float16",
+   "max_abs_diff": 0.001953125,
+   "consistent": true,
+   "explicit": {
+    "median_ms": 0.31721600890159607,
+    "p95_ms": 0.4248639941215515,
+    "repeats": 20
+   },
+   "explicit_peak_kib": 24576,
+   "sdpa": {
+    "median_ms": 0.06783999875187874,
+    "p95_ms": 0.07833600044250488,
+    "repeats": 20
+   },
+   "sdpa_peak_kib": 12561,
+   "speedup_median": 4.675943613469055,
+   "flash_backend": "ok",
+   "flash_vs_default_diff": 0.0
+  },
+  {
+   "shape": [
+    1,
+    8,
+    1024,
+    128
+   ],
+   "dtype": "float16",
+   "max_abs_diff": 0.001953125,
+   "consistent": true,
+   "explicit": {
+    "median_ms": 0.3104480057954788,
+    "p95_ms": 0.39824000000953674,
+    "repeats": 20
+   },
+   "explicit_peak_kib": 70272,
+   "sdpa": {
+    "median_ms": 0.11934399977326393,
+    "p95_ms": 0.13468800485134125,
+    "repeats": 20
+   },
+   "sdpa_peak_kib": 22177,
+   "speedup_median": 2.6012870892988706,
+   "flash_backend": "ok",
+   "flash_vs_default_diff": 0.0
+  },
+  {
+   "shape": [
+    1,
+    16,
+    2048,
+    64
+   ],
+   "dtype": "float16",
+   "max_abs_diff": 0.001953125,
+   "consistent": true,
+   "explicit": {
+    "median_ms": 2.496783971786499,
+    "p95_ms": 2.6102399826049805,
+    "repeats": 20
+   },
+   "explicit_peak_kib": 429184,
+   "sdpa": {
+    "median_ms": 0.24745600670576096,
+    "p95_ms": 0.2606079876422882,
+    "repeats": 20
+   },
+   "sdpa_peak_kib": 36097,
+   "speedup_median": 10.089809518163424,
+   "flash_backend": "ok",
+   "flash_vs_default_diff": 0.0
+  }
+ ],
+ "part_c_compile": {
+  "workload": "TinyDecoder 4L/d256 prefill seq=128 与 decode seq=1（带 KV，位置 128）",
+  "warmup": 5,
+  "repeats": 20,
+  "eager_prefill": {
+   "median_ms": 2.587839961051941,
+   "p95_ms": 2.7193920612335205,
+   "repeats": 20
+  },
+  "eager_decode": {
+   "median_ms": 1.2929760217666626,
+   "p95_ms": 1.4452159404754639,
+   "repeats": 20
+  },
+  "eager_peak_kib": 26040,
+  "compiled_ok": true,
+  "first_call_incl_compile_s": 2.6033069440018153,
+  "output_max_abs_diff": 3.5762786865234375e-07,
+  "consistent": true,
+  "compiled_prefill": {
+   "median_ms": 1.8126879930496216,
+   "p95_ms": 2.438944101333618,
+   "repeats": 20
+  },
+  "compiled_peak_kib": 27319,
+  "steady_speedup": 1.427625697844571,
+  "oneshot_eager_ms": 2.587839961051941,
+  "oneshot_compile_ms": 2603.3069440018153,
+  "actual_path": "torch.compile (inductor)",
+  "fallback_reason": null
+ },
+ "part_d_gpu_baseline": {
+  "model": "tiny-random-decoder（随机权重，真实 GPU 计算）",
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "dtype": "float32",
+  "protocol": "单并发，预热 3 + 测量 10，perf_counter + cuda.synchronize",
+  "cases": [
+   {
+    "prompt_len": 32,
+    "new_tokens": 32,
+    "requests": 10,
+    "ttft_ms_mean": 1.7143666,
+    "tpot_ms_mean": 1.8732189096774192,
+    "e2e_ms_mean": 59.8289753,
+    "kv_positions_final": 63,
+    "output_token_throughput_per_s": 534.6753479608267
+   },
+   {
+    "prompt_len": 64,
+    "new_tokens": 32,
+    "requests": 10,
+    "ttft_ms_mean": 1.7476059,
+    "tpot_ms_mean": 1.9081246258064517,
+    "e2e_ms_mean": 60.9470311,
+    "kv_positions_final": 95,
+    "output_token_throughput_per_s": 524.8562462616192
+   },
+   {
+    "prompt_len": 128,
+    "new_tokens": 32,
+    "requests": 10,
+    "ttft_ms_mean": 1.5977603,
+    "tpot_ms_mean": 1.7568428387096775,
+    "e2e_ms_mean": 56.109996699999996,
+    "kv_positions_final": 159,
+    "output_token_throughput_per_s": 570.0671299829071
+   },
+   {
+    "prompt_len": 192,
+    "new_tokens": 32,
+    "requests": 10,
+    "ttft_ms_mean": 1.8946115,
+    "tpot_ms_mean": 2.0565648967741934,
+    "e2e_ms_mean": 65.702996,
+    "kv_positions_final": 223,
+    "output_token_throughput_per_s": 486.88603725856757
+   }
+  ]
+ }
+}

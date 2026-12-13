@@ -1,0 +1,16 @@
+解析账本 alpha=0.9：最优 K=8，K=4 每词元 5.87ms，K=20 每词元 6.47ms
+[aligned_draft] plain=13.94ms best_k=4
+  K= 1 accept=0.684 accepted/round=0.68 target_calls=20.0 e2e=19.34ms ratio=1.39 match=True
+  K= 2 accept=0.586 accepted/round=1.13 target_calls=16.0 e2e=17.94ms ratio=1.29 match=True
+  K= 4 accept=0.396 accepted/round=1.46 target_calls=14.0 e2e=16.83ms ratio=1.21 match=True
+  K= 8 accept=0.250 accepted/round=1.67 target_calls=13.0 e2e=23.98ms ratio=1.72 match=True
+  K=12 accept=0.180 accepted/round=1.67 target_calls=13.0 e2e=25.39ms ratio=1.82 match=True
+  K=20 accept=0.132 accepted/round=1.67 target_calls=13.0 e2e=31.40ms ratio=2.25 match=True
+[random_draft] plain=15.61ms best_k=1
+  K= 1 accept=0.000 accepted/round=0.00 target_calls=32.0 e2e=26.58ms ratio=1.70 match=True
+  K= 2 accept=0.000 accepted/round=0.00 target_calls=32.0 e2e=29.21ms ratio=1.87 match=True
+  K= 4 accept=0.000 accepted/round=0.00 target_calls=32.0 e2e=42.41ms ratio=2.72 match=True
+  K= 8 accept=0.000 accepted/round=0.00 target_calls=32.0 e2e=51.63ms ratio=3.31 match=True
+  K=12 accept=0.000 accepted/round=0.00 target_calls=32.0 e2e=62.47ms ratio=4.00 match=True
+  K=20 accept=0.000 accepted/round=0.00 target_calls=32.0 e2e=79.61ms ratio=5.10 match=True
+saved: 2-Task2_自回归生成与投机验证/results/k_sweep.json

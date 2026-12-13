@@ -1,0 +1,12 @@
+===== INF-REQUEST-LIFECYCLE_Inference_Request_Lifecycle.ipynb =====
+[cell 6] OK
+[cell 7] OK
+[cell 9] OK
+✅ 请求生命周期机制测试通过
+
+===== 66_Inference_Performance_Comparison.ipynb =====
+[cell 6] OK
+[cell 7] OK
+[cell 9] OK
+PASSED: 身份、请求、逐轮统计与基线状态核验通过。
+

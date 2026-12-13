@@ -1,0 +1,140 @@
+{
+ "record_type": "task0-gpu-baseline/v1",
+ "identity": {
+  "model": "tiny-random-decoder 4L/d256（随机权重教学模型，非真实语言模型）",
+  "workload": "64 入 / 32 出，单并发，greedy，预热 3 + 测量 10",
+  "seed": 20261213,
+  "python": "3.12.12",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "capability": [
+   12,
+   0
+  ],
+  "timing_protocol": "client-perf-counter-ns + per-token cuda.synchronize"
+ },
+ "ttft_ms": {
+  "mean": 1.3836178,
+  "p50": 1.322983,
+  "p95": 2.411057
+ },
+ "tpot_ms": {
+  "mean": 1.6430981,
+  "p50": 1.4941289032258065,
+  "p95": 2.682853483870968
+ },
+ "e2e_ms": {
+  "mean": 52.3596743,
+  "p50": 47.613097,
+  "p95": 85.64668
+ },
+ "output_token_throughput_per_s": 610.8641501888925,
+ "measurement_window_ms": 523.84806,
+ "peak_memory_mib": 23.9287109375,
+ "requests_total": 10,
+ "requests_successful": 10,
+ "all_outputs_match_cpu_reference": true,
+ "kv_positions_final": 95,
+ "rows": [
+  {
+   "ttft_ms": 1.322983,
+   "tpot_ms": 1.3229488387096775,
+   "e2e_ms": 42.375539,
+   "output_tokens": 32,
+   "kv_positions_final": 95,
+   "finish_reason": "length",
+   "matches_cpu_reference": true,
+   "valid": true
+  },
+  {
+   "ttft_ms": 0.859269,
+   "tpot_ms": 1.6337150645161291,
+   "e2e_ms": 51.538754,
+   "output_tokens": 32,
+   "kv_positions_final": 95,
+   "finish_reason": "length",
+   "matches_cpu_reference": true,
+   "valid": true
+  },
+  {
+   "ttft_ms": 2.411057,
+   "tpot_ms": 2.682853483870968,
+   "e2e_ms": 85.64668,
+   "output_tokens": 32,
+   "kv_positions_final": 95,
+   "finish_reason": "length",
+   "matches_cpu_reference": true,
+   "valid": true
+  },
+  {
+   "ttft_ms": 1.854534,
+   "tpot_ms": 2.0797279032258063,
+   "e2e_ms": 66.358078,
+   "output_tokens": 32,
+   "kv_positions_final": 95,
+   "finish_reason": "length",
+   "matches_cpu_reference": true,
+   "valid": true
+  },
+  {
+   "ttft_ms": 0.838334,
+   "tpot_ms": 1.7293428387096774,
+   "e2e_ms": 54.487335,
+   "output_tokens": 32,
+   "kv_positions_final": 95,
+   "finish_reason": "length",
+   "matches_cpu_reference": true,
+   "valid": true
+  },
+  {
+   "ttft_ms": 1.265636,
+   "tpot_ms": 1.4941289032258065,
+   "e2e_ms": 47.613097,
+   "output_tokens": 32,
+   "kv_positions_final": 95,
+   "finish_reason": "length",
+   "matches_cpu_reference": true,
+   "valid": true
+  },
+  {
+   "ttft_ms": 0.649369,
+   "tpot_ms": 1.052851193548387,
+   "e2e_ms": 33.329155,
+   "output_tokens": 32,
+   "kv_positions_final": 95,
+   "finish_reason": "length",
+   "matches_cpu_reference": true,
+   "valid": true
+  },
+  {
+   "ttft_ms": 1.610235,
+   "tpot_ms": 1.3556943548387097,
+   "e2e_ms": 43.675948,
+   "output_tokens": 32,
+   "kv_positions_final": 95,
+   "finish_reason": "length",
+   "matches_cpu_reference": true,
+   "valid": true
+  },
+  {
+   "ttft_ms": 1.550304,
+   "tpot_ms": 1.7252916451612903,
+   "e2e_ms": 55.075998,
+   "output_tokens": 32,
+   "kv_positions_final": 95,
+   "finish_reason": "length",
+   "matches_cpu_reference": true,
+   "valid": true
+  },
+  {
+   "ttft_ms": 1.474457,
+   "tpot_ms": 1.3544267741935483,
+   "e2e_ms": 43.496159,
+   "output_tokens": 32,
+   "kv_positions_final": 95,
+   "finish_reason": "length",
+   "matches_cpu_reference": true,
+   "valid": true
+  }
+ ]
+}

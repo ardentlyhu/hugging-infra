@@ -1,0 +1,18 @@
+(base) root@MSI:~/infra/codex_infra$ envs/llm_vllm_cu128/bin/python 0-Task0_推理请求与测量基线/vllm_client_baseline.py
+round 1: 30/30 成功, TTFT mean 9.2ms, TPOT mean 3.23ms, 吞吐 300.5 tok/s
+round 2: 30/30 成功, TTFT mean 9.3ms, TPOT mean 3.22ms, 吞吐 301.1 tok/s
+round 3: 30/30 成功, TTFT mean 9.7ms, TPOT mean 3.23ms, 吞吐 299.8 tok/s
+{
+ "overall": {
+  "requests_total": 90,
+  "requests_successful": 90,
+  "ttft_ms": { "mean": 9.3957, "p50": 9.1871, "p95": 14.3957 },
+  "tpot_ms": { "mean": 3.2246, "p50": 3.2285, "p95": 3.3231 },
+  "e2e_ms": { "mean": 210.1431, "p50": 212.4396, "p95": 219.2417 },
+  "output_tokens_total": 5685,
+  "measurement_window_ms": 18919.588,
+  "output_token_throughput_per_s": 300.4822
+ },
+ "peak_gpu_memory_mib_nvidia_smi": 13680.0
+}
+saved: results_gpu/task0_vllm_baseline.json

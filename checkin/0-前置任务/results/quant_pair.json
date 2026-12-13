@@ -1,0 +1,51 @@
+{
+ "record_type": "prereq-quant-pair/v1",
+ "identity": {
+  "model": "tiny-random-decoder (教学用随机权重)",
+  "workload": "64->32 greedy, NLL on 256 fixed tokens",
+  "torch": "2.11.0+cpu",
+  "dtype": "float32 compute / int8 weights",
+  "quality_metric": "NLL (越低越好)",
+  "seed": 20261213,
+  "pairing": "10 轮交替执行顺序（fp32/w8a16 轮换先后）"
+ },
+ "results": {
+  "fp32": {
+   "nll": 6.457558631896973,
+   "ttft_ms_mean": 1.4279079000000001,
+   "tpot_ms_mean": 0.40014472903225806,
+   "e2e_ms_mean": 13.8374762,
+   "throughput_tok_per_s": 2312.560436418312
+  },
+  "w8a16": {
+   "nll": 6.457339763641357,
+   "ttft_ms_mean": 1.2878027,
+   "tpot_ms_mean": 0.3978494548387097,
+   "e2e_ms_mean": 13.6257026,
+   "throughput_tok_per_s": 2348.502748034439
+  }
+ },
+ "weight_storage": {
+  "fp32_bytes": 13948928,
+  "w8a16_bytes": 3570688
+ },
+ "comparison": {
+  "tpot_ratio": 0.9942638899702629,
+  "throughput_ratio": 1.0155422150487856,
+  "memory_reduction_ratio": 0.7440170312729408,
+  "quality_ratio": 0.9999661066560768
+ },
+ "evidence": {
+  "real_backend": true,
+  "quantized_path": true,
+  "fallback": false,
+  "note": "int8 存储+反量化计算（W8A16），无融合低精度内核"
+ },
+ "decision_67_rules": {
+  "decision": "accept",
+  "quality_ready": true,
+  "latency_ready": true,
+  "throughput_ready": true,
+  "memory_ready": true
+ }
+}
