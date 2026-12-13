@@ -1,0 +1,4 @@
+device: NVIDIA GeForce RTX 5080 Laptop GPU | torch 2.11.0+cu128
+protocol: chain=16 steps, warmup=5, repeats=50, CUDA events per iteration
+[4096 elems] eager median=0.2300ms p95=0.3276ms | graph median=0.0327ms p95=0.0436ms | speedup(median)=7.04x | allclose=PASS max_err=0.0e+00
+[65536 elems] eager median=0.5580ms p95=0.9745ms | graph median=0.0656ms p95=0.0879ms | speedup(median)=8.51x | allclose=PASS max_err=0.0e+00
