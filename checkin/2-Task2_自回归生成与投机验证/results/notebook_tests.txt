@@ -1,0 +1,12 @@
+===== 21_Decoding_Strategies.ipynb =====
+[21_Decoding_Strategies.ipynb] cell 6 OK
+[21_Decoding_Strategies.ipynb] cell 7 OK
+[21_Decoding_Strategies.ipynb] cell 9 OK :: ✅ 解码策略测试通过
+===== 23_Speculative_Decoding.ipynb =====
+[23_Speculative_Decoding.ipynb] cell 6 OK
+[23_Speculative_Decoding.ipynb] cell 7 OK
+[23_Speculative_Decoding.ipynb] cell 9 OK :: ✅ 投机解码机制测试通过：输入契约、接受、拒绝修正和追加 Token 均通过。
+===== INF-PROPOSAL_Dynamic_Proposal_and_Verification_Budget.ipynb =====
+[INF-PROPOSAL_Dynamic_Proposal_and_Verification_Budget.ipynb] cell 6 OK
+[INF-PROPOSAL_Dynamic_Proposal_and_Verification_Budget.ipynb] cell 7 OK
+[INF-PROPOSAL_Dynamic_Proposal_and_Verification_Budget.ipynb] cell 9 OK :: ✅ 动态候选机制测试通过

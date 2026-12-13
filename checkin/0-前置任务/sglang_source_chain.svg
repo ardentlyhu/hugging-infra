@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+  <rect width="1100" height="660" fill="#ffffff"/>
+  <text x="550" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a1a2e">SGLang v0.5.14 请求源码链路（commit 49e384ce，本机 /home/hu/sglang/sglang/python/sglang）</text>
+  <text x="550" y="50" text-anchor="middle" font-size="12" fill="#666">generate → tokenize → add_request → schedule → execute_model → sample → detokenize → stream</text>
+
+  <!-- Lane 1: TokenizerManager -->
+  <rect x="30" y="70" width="1040" height="120" rx="10" fill="#f0f4ff" stroke="#4a6fa5"/>
+  <text x="45" y="92" font-size="13" font-weight="bold" fill="#4a6fa5">TokenizerManager 进程（异步 API 侧）</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="60" y="105" width="240" height="66" rx="8" fill="#ffffff" stroke="#4a6fa5"/>
+    <text x="180" y="126" font-weight="bold" fill="#1a1a2e">① generate / async_generate</text>
+    <text x="180" y="144" font-size="10.5" fill="#555">srt/entrypoints/engine.py:310 / 407</text>
+    <text x="180" y="160" font-size="10.5" fill="#555">接收提示词与采样参数</text>
+    <rect x="360" y="105" width="280" height="66" rx="8" fill="#ffffff" stroke="#4a6fa5"/>
+    <text x="500" y="126" font-weight="bold" fill="#1a1a2e">② tokenize</text>
+    <text x="500" y="144" font-size="10.5" fill="#555">managers/tokenizer_manager.py:782</text>
+    <text x="500" y="160" font-size="10.5" fill="#555">_tokenize_one_request：文本→input_ids</text>
+    <rect x="760" y="105" width="280" height="66" rx="8" fill="#ffffff" stroke="#4a6fa5"/>
+    <text x="900" y="126" font-weight="bold" fill="#1a1a2e">⑧ stream → 客户端</text>
+    <text x="900" y="144" font-size="10.5" fill="#555">managers/tokenizer_manager.py:1839</text>
+    <text x="900" y="160" font-size="10.5" fill="#555">_handle_batch_output：增量文本 yield 给调用方</text>
+  </g>
+
+  <!-- Lane 2: Scheduler -->
+  <rect x="30" y="230" width="1040" height="180" rx="10" fill="#fff8ec" stroke="#e07b39"/>
+  <text x="45" y="252" font-size="13" font-weight="bold" fill="#e07b39">Scheduler 进程（事件循环 event_loop_normal/overlap，scheduler.py:1505/1535）</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="60" y="268" width="230" height="66" rx="8" fill="#ffffff" stroke="#e07b39"/>
+    <text x="175" y="289" font-weight="bold" fill="#1a1a2e">③ add_request</text>
+    <text x="175" y="307" font-size="10.5" fill="#555">scheduler.py:1998 handle_generate_request</text>
+    <text x="175" y="323" font-size="10.5" fill="#555">→ :2258 _add_request_to_queue</text>
+    <rect x="330" y="268" width="230" height="66" rx="8" fill="#ffffff" stroke="#e07b39"/>
+    <text x="445" y="289" font-weight="bold" fill="#1a1a2e">④ schedule</text>
+    <text x="445" y="307" font-size="10.5" fill="#555">scheduler.py:2555 get_next_batch_to_run</text>
+    <text x="445" y="323" font-size="10.5" fill="#555">→ :2702 get_new_batch_prefill（准入/组批）</text>
+    <rect x="600" y="268" width="230" height="66" rx="8" fill="#ffffff" stroke="#e07b39"/>
+    <text x="715" y="289" font-weight="bold" fill="#1a1a2e">⑤ execute_model</text>
+    <text x="715" y="307" font-size="10.5" fill="#555">scheduler.py:3145 run_batch → tp_worker.py:482</text>
+    <text x="715" y="323" font-size="10.5" fill="#555">→ model_executor/model_runner.py:2896 forward</text>
+    <rect x="870" y="268" width="170" height="66" rx="8" fill="#ffffff" stroke="#e07b39"/>
+    <text x="955" y="289" font-weight="bold" fill="#1a1a2e">⑥ sample</text>
+    <text x="955" y="307" font-size="10.5" fill="#555">layers/sampler.py:93</text>
+    <text x="955" y="323" font-size="10.5" fill="#555">Sampler.forward 选出词元</text>
+    <rect x="330" y="352" width="500" height="44" rx="8" fill="#ffffff" stroke="#c0392b" stroke-dasharray="4,3"/>
+    <text x="580" y="370" font-size="11.5" font-weight="bold" fill="#c0392b">流式闸门：output_streamer.py:324–340</text>
+    <text x="580" y="386" font-size="10.5" fill="#555">len(output_ids) % stream_interval 才发送；stop_str 前缀匹配还会暂缓输出</text>
+  </g>
+
+  <!-- Lane 3: Detokenizer -->
+  <rect x="30" y="450" width="1040" height="110" rx="10" fill="#eef7f0" stroke="#3a8a4d"/>
+  <text x="45" y="472" font-size="13" font-weight="bold" fill="#3a8a4d">DetokenizerManager 进程</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="200" y="486" width="640" height="60" rx="8" fill="#ffffff" stroke="#3a8a4d"/>
+    <text x="520" y="507" font-weight="bold" fill="#1a1a2e">⑦ detokenize（增量解码）</text>
+    <text x="520" y="525" font-size="10.5" fill="#555">managers/detokenizer_manager.py:270–360：surr_offset/read_offset 维护已解码边界</text>
+    <text x="520" y="541" font-size="10.5" fill="#555">schedule_batch.py:1231 init_incremental_detokenize：保留尾部上下文，未成形字符暂不输出</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#4a6fa5" stroke-width="1.6" fill="none" marker-end="url(#arr)">
+    <path d="M300 138 H356"/>
+    <path d="M500 171 V240 Q500 262 480 262 H200 Q175 262 175 264"/>
+    <path d="M290 301 H326"/>
+    <path d="M560 301 H596"/>
+    <path d="M830 301 H866"/>
+    <path d="M955 334 V360 Q955 374 935 374 H834"/>
+    <path d="M580 396 V440 Q580 462 560 462 H540 Q520 462 520 482"/>
+    <path d="M840 516 H900 Q920 516 920 496 V175"/>
+  </g>
+  <text x="320" y="222" font-size="10.5" fill="#4a6fa5">ZMQ：TokenizedGenerateReqInput</text>
+  <text x="930" y="420" font-size="10.5" fill="#4a6fa5">BatchStrOut → IPC</text>
+  <path d="M445 334 V348" stroke="#e07b39" stroke-width="1.4" fill="none" marker-end="url(#arr2)"/>
+  <text x="460" y="346" font-size="10" fill="#e07b39">每轮解码回到④</text>
+
+  <text x="40" y="600" font-size="12" font-weight="bold" fill="#c0392b">“返回第一个内容块” ≠ “模型生成第一个词元”：</text>
+  <text x="40" y="620" font-size="11.5" fill="#555">首个词元在 ⑤/⑥（prefill 后的采样）已产生，但客户端首次收到内容还要经过：流式闸门（stream_interval 计数 + stop_str 前缀暂缓）→ 增量 detokenize（未成形字符保留）→ 两次进程间传输。</text>
+  <text x="40" y="640" font-size="11.5" fill="#555">因此 66 号笔记把“首内容延迟”与词元级 TTFT 分开命名；内容块可能携带多个词元，输出词元数必须读后端准确计数。</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#4a6fa5"/></marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#e07b39"/></marker>
+  </defs>
+</svg>

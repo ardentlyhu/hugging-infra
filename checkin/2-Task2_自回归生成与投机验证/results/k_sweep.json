@@ -1,0 +1,317 @@
+{
+ "record_type": "task2-k-sweep/v1",
+ "identity": {
+  "target": "tiny-random-decoder 4L/d256（随机权重教学模型）",
+  "aligned_draft": "1L/d256 共享目标首层与嵌入/输出头",
+  "random_draft": "1L/d128 独立随机权重",
+  "workload": "64->32 greedy, CPU, repeats=8",
+  "torch": "2.11.0+cu128",
+  "device": "cpu"
+ },
+ "analytic_alpha_0.9": {
+  "alpha": 0.9,
+  "rows": [
+   {
+    "k": 1,
+    "expected_committed_per_round": 1.9,
+    "expected_round_ms": 17.3,
+    "expected_ms_per_token": 9.105263157894738,
+    "speedup_vs_baseline": 1.6473988439306355
+   },
+   {
+    "k": 2,
+    "expected_committed_per_round": 2.71,
+    "expected_round_ms": 19.57,
+    "expected_ms_per_token": 7.221402214022141,
+    "speedup_vs_baseline": 2.077158916709249
+   },
+   {
+    "k": 3,
+    "expected_committed_per_round": 3.439,
+    "expected_round_ms": 21.813,
+    "expected_ms_per_token": 6.342832218668217,
+    "speedup_vs_baseline": 2.364874157612433
+   },
+   {
+    "k": 4,
+    "expected_committed_per_round": 4.0951,
+    "expected_round_ms": 24.0317,
+    "expected_ms_per_token": 5.868403701985299,
+    "speedup_vs_baseline": 2.5560613689418563
+   },
+   {
+    "k": 5,
+    "expected_committed_per_round": 4.68559,
+    "expected_round_ms": 26.22853,
+    "expected_ms_per_token": 5.597700609741782,
+    "speedup_vs_baseline": 2.6796717162570687
+   },
+   {
+    "k": 6,
+    "expected_committed_per_round": 5.217031,
+    "expected_round_ms": 28.405677,
+    "expected_ms_per_token": 5.444797433636104,
+    "speedup_vs_baseline": 2.7549234260461386
+   },
+   {
+    "k": 7,
+    "expected_committed_per_round": 5.6953279000000006,
+    "expected_round_ms": 30.5651093,
+    "expected_ms_per_token": 5.366698781294049,
+    "speedup_vs_baseline": 2.7950143302775627
+   },
+   {
+    "k": 8,
+    "expected_committed_per_round": 6.12579511,
+    "expected_round_ms": 32.70859837,
+    "expected_ms_per_token": 5.33948618630831,
+    "speedup_vs_baseline": 2.8092590703696367
+   },
+   {
+    "k": 9,
+    "expected_committed_per_round": 6.5132155990000005,
+    "expected_round_ms": 34.837738533,
+    "expected_ms_per_token": 5.348777113772923,
+    "speedup_vs_baseline": 2.804379333993092
+   },
+   {
+    "k": 10,
+    "expected_committed_per_round": 6.861894039100001,
+    "expected_round_ms": 36.9539646797,
+    "expected_ms_per_token": 5.385388417415266,
+    "speedup_vs_baseline": 2.7853144169681445
+   },
+   {
+    "k": 11,
+    "expected_committed_per_round": 7.175704635190001,
+    "expected_round_ms": 39.05856821173,
+    "expected_ms_per_token": 5.443168329446686,
+    "speedup_vs_baseline": 2.7557479563607017
+   },
+   {
+    "k": 12,
+    "expected_committed_per_round": 7.458134171671001,
+    "expected_round_ms": 41.152711390557,
+    "expected_ms_per_token": 5.51782931807148,
+    "speedup_vs_baseline": 2.718460310266104
+   },
+   {
+    "k": 13,
+    "expected_committed_per_round": 7.712320754503901,
+    "expected_round_ms": 43.2374402515013,
+    "expected_ms_per_token": 5.606281381158993,
+    "speedup_vs_baseline": 2.675570307692803
+   },
+   {
+    "k": 14,
+    "expected_committed_per_round": 7.941088679053511,
+    "expected_round_ms": 45.31369622635117,
+    "expected_ms_per_token": 5.706232238140936,
+    "speedup_vs_baseline": 2.628704786976376
+   },
+   {
+    "k": 15,
+    "expected_committed_per_round": 8.14697981114816,
+    "expected_round_ms": 47.38232660371605,
+    "expected_ms_per_token": 5.815937648314661,
+    "speedup_vs_baseline": 2.5791198095713233
+   },
+   {
+    "k": 16,
+    "expected_committed_per_round": 8.332281830033343,
+    "expected_round_ms": 49.44409394334445,
+    "expected_ms_per_token": 5.934040032722535,
+    "speedup_vs_baseline": 2.5277888112119804
+   },
+   {
+    "k": 17,
+    "expected_committed_per_round": 8.49905364703001,
+    "expected_round_ms": 51.499684549010006,
+    "expected_ms_per_token": 6.059461051526195,
+    "speedup_vs_baseline": 2.475467681440407
+   },
+   {
+    "k": 18,
+    "expected_committed_per_round": 8.64914828232701,
+    "expected_round_ms": 53.549716094109,
+    "expected_ms_per_token": 6.191328249456456,
+    "speedup_vs_baseline": 2.4227434559485466
+   },
+   {
+    "k": 19,
+    "expected_committed_per_round": 8.78423345409431,
+    "expected_round_ms": 55.594744484698104,
+    "expected_ms_per_token": 6.3289238355551145,
+    "speedup_vs_baseline": 2.370071182675931
+   },
+   {
+    "k": 20,
+    "expected_committed_per_round": 8.905810108684879,
+    "expected_round_ms": 57.63527003622829,
+    "expected_ms_per_token": 6.471648208625379,
+    "speedup_vs_baseline": 2.3178021296040283
+   }
+  ],
+  "best_k": 8,
+  "k20_row": {
+   "k": 20,
+   "expected_committed_per_round": 8.905810108684879,
+   "expected_round_ms": 57.63527003622829,
+   "expected_ms_per_token": 6.471648208625379,
+   "speedup_vs_baseline": 2.3178021296040283
+  },
+  "k4_row": {
+   "k": 4,
+   "expected_committed_per_round": 4.0951,
+   "expected_round_ms": 24.0317,
+   "expected_ms_per_token": 5.868403701985299,
+   "speedup_vs_baseline": 2.5560613689418563
+  }
+ },
+ "measured_aligned": {
+  "draft": "aligned_draft",
+  "plain_e2e_ms_mean": 13.9365515,
+  "rows": [
+   {
+    "k": 1,
+    "acceptance_rate_mean": 0.6842105263157895,
+    "accepted_per_round_mean": 0.6842105263157895,
+    "committed_per_round_mean": 1.6842105263157894,
+    "target_calls_mean": 20,
+    "draft_calls_mean": 32,
+    "e2e_ms_mean": 19.335793875,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 1.3874159525762166
+   },
+   {
+    "k": 2,
+    "acceptance_rate_mean": 0.5862068965517241,
+    "accepted_per_round_mean": 1.1333333333333333,
+    "committed_per_round_mean": 2.1333333333333333,
+    "target_calls_mean": 16,
+    "draft_calls_mean": 36,
+    "e2e_ms_mean": 17.936330625,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 1.2869991995509076
+   },
+   {
+    "k": 4,
+    "acceptance_rate_mean": 0.3958333333333333,
+    "accepted_per_round_mean": 1.4615384615384615,
+    "committed_per_round_mean": 2.4615384615384617,
+    "target_calls_mean": 14,
+    "draft_calls_mean": 51,
+    "e2e_ms_mean": 16.830006,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 1.2076162456688084
+   },
+   {
+    "k": 8,
+    "acceptance_rate_mean": 0.25,
+    "accepted_per_round_mean": 1.6666666666666667,
+    "committed_per_round_mean": 2.6666666666666665,
+    "target_calls_mean": 13,
+    "draft_calls_mean": 81,
+    "e2e_ms_mean": 23.98414375,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 1.720952543389231
+   },
+   {
+    "k": 12,
+    "acceptance_rate_mean": 0.18018018018018017,
+    "accepted_per_round_mean": 1.6666666666666667,
+    "committed_per_round_mean": 2.6666666666666665,
+    "target_calls_mean": 13,
+    "draft_calls_mean": 112,
+    "e2e_ms_mean": 25.388403125,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 1.8217134364265077
+   },
+   {
+    "k": 20,
+    "acceptance_rate_mean": 0.13245033112582782,
+    "accepted_per_round_mean": 1.6666666666666667,
+    "committed_per_round_mean": 2.6666666666666665,
+    "target_calls_mean": 13,
+    "draft_calls_mean": 152,
+    "e2e_ms_mean": 31.402143125,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 2.2532219053615954
+   }
+  ],
+  "best_k_measured": 4
+ },
+ "measured_random": {
+  "draft": "random_draft",
+  "plain_e2e_ms_mean": 15.610012375,
+  "rows": [
+   {
+    "k": 1,
+    "acceptance_rate_mean": 0.0,
+    "accepted_per_round_mean": 0.0,
+    "committed_per_round_mean": 1.032258064516129,
+    "target_calls_mean": 32,
+    "draft_calls_mean": 32,
+    "e2e_ms_mean": 26.580207375,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 1.7027665793250213
+   },
+   {
+    "k": 2,
+    "acceptance_rate_mean": 0.0,
+    "accepted_per_round_mean": 0.0,
+    "committed_per_round_mean": 1.032258064516129,
+    "target_calls_mean": 32,
+    "draft_calls_mean": 62,
+    "e2e_ms_mean": 29.205538875,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 1.8709491173609654
+   },
+   {
+    "k": 4,
+    "acceptance_rate_mean": 0.0,
+    "accepted_per_round_mean": 0.0,
+    "committed_per_round_mean": 1.032258064516129,
+    "target_calls_mean": 32,
+    "draft_calls_mean": 119,
+    "e2e_ms_mean": 42.414216,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 2.7171161035034093
+   },
+   {
+    "k": 8,
+    "acceptance_rate_mean": 0.0,
+    "accepted_per_round_mean": 0.0,
+    "committed_per_round_mean": 1.032258064516129,
+    "target_calls_mean": 32,
+    "draft_calls_mean": 221,
+    "e2e_ms_mean": 51.632450874999996,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 3.307649579938273
+   },
+   {
+    "k": 12,
+    "acceptance_rate_mean": 0.0,
+    "accepted_per_round_mean": 0.0,
+    "committed_per_round_mean": 1.032258064516129,
+    "target_calls_mean": 32,
+    "draft_calls_mean": 307,
+    "e2e_ms_mean": 62.472701875,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 4.002091758431422
+   },
+   {
+    "k": 20,
+    "acceptance_rate_mean": 0.0,
+    "accepted_per_round_mean": 0.0,
+    "committed_per_round_mean": 1.032258064516129,
+    "target_calls_mean": 32,
+    "draft_calls_mean": 431,
+    "e2e_ms_mean": 79.612775875,
+    "outputs_match_baseline": true,
+    "latency_ratio_vs_plain": 5.100109722046264
+   }
+  ],
+  "best_k_measured": 1
+ }
+}

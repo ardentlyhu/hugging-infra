@@ -1,0 +1,15 @@
+{
+ "note": "批处理4=同一轮同时执行4条相同请求（教学演示，非真实调度器）",
+ "concurrency_1": {
+  "ttft_ms_mean": 1.397003,
+  "tpot_ms_mean": 0.41836889677419353,
+  "e2e_ms_mean": 14.371251,
+  "throughput_tok_per_s": 2226.6676714504533
+ },
+ "batched_4": {
+  "ttft_ms_mean": 3.8311397,
+  "tpot_ms_mean": 0.597933564516129,
+  "e2e_ms_mean": 22.3677506,
+  "throughput_tok_per_s": 5744.206962951941
+ }
+}

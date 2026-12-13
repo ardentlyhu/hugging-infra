@@ -1,0 +1,12 @@
+(infra) root@MSI:~/infra/codex_infra$ python 0-Task0_推理请求与测量基线/gpu_task0_baseline.py
+{
+ "ttft_ms": { "mean": 1.3836178, "p50": 1.322983, "p95": 2.411057 },
+ "tpot_ms": { "mean": 1.6430981, "p50": 1.4941289, "p95": 2.6828535 },
+ "e2e_ms": { "mean": 52.3596743, "p50": 47.613097, "p95": 85.64668 },
+ "output_token_throughput_per_s": 610.8641501888925,
+ "peak_memory_mib": 23.9287109375,
+ "requests_total": 10,
+ "requests_successful": 10,
+ "all_outputs_match_cpu_reference": true
+}
+saved: results_gpu/task0_gpu_baseline.json
