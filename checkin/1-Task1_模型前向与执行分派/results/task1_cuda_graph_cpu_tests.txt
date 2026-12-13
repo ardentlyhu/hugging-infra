@@ -1,0 +1,32 @@
+===== 11_CUDA_Graph_and_JIT_Compile.ipynb =====
+[cell 7] OK
+[cell 8] OK
+[cell 10] OK
+  PASS: CPU 串行估算、候选门槛及边界测试通过。
+[cell 17] OK
+[cell 19] OK
+[cell 20] OK
+  读取已有记录，不执行设备实验：/home/hu/infra/codex_infra/hugging-infra/benchmarks/results/18_cuda_graph_replay_rtx5070ti_20261110.json
+[cell 22] OK
+  {
+    "status": "record_checked",
+    "source": "benchmarks/results/18_cuda_graph_replay_rtx5070ti_20261110.json",
+    "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "repeats": 6,
+    "rows": [
+      {
+        "elements": 4096,
+        "eager_ms": 0.10772709007142112,
+        "graph_ms": 0.026714189880294725,
+        "paired_ratio": 4.033831159476562,
+        "setup_calls": 9
+      },
+      {
+        "elements": 65536,
+        "eager_ms": 0.10810430001583882,
+        "graph_ms": 0.03079285001149401,
+        "paired_ratio": 3.5112997091940064,
+        "setup_calls": 9
+      }
+    ]
+  }

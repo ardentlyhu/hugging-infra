@@ -1,0 +1,5 @@
+===== 05_LLaMA3_Block_Tutorial.ipynb =====
+[cell 6] OK
+[cell 7] OK
+[cell 9] OK
+  ✅ Decoder Block：残差顺序、梯度连通与层堆叠测试通过
