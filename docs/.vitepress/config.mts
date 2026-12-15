@@ -5,7 +5,10 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { groupRoute, partRoute, parts } from './course-landing-data'
 import { projectSidebars } from './project-sidebars'
-import { scopedTopicSidebars } from './topic-sidebars'
+import { scopedTopicSidebars, taskPageSidebars } from './topic-sidebars'
+import { topicTaskHref, topicTaskPages } from './topic-task-data'
+import { checkTopicTasks } from './check-topic-tasks'
+import { configureChapterPresentation, hasChapterOutline } from './chapter-presentation'
 
 const mermaidCachePath = new URL('./cache/mermaid-cache.json', import.meta.url)
 const mermaidCache = existsSync(mermaidCachePath)
@@ -31,6 +34,7 @@ const renderMermaidSvg = (content: string) => {
 
 const isEdgeOne = process.env.EDGEONE === '1'
 const baseConfig = isEdgeOne ? '/' : '/hugging-infra/'
+const taskTitles = new Map(topicTaskPages.map(task => [topicTaskHref(task.folder, task.number), task.title]))
 
 function createSidebars(sections: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
   const courseSidebars = Object.fromEntries(parts.map(part => {
@@ -45,6 +49,7 @@ function createSidebars(sections: DefaultTheme.SidebarItem[]): DefaultTheme.Side
     ...courseSidebars,
     ...projectSidebars,
     ...scopedTopicSidebars,
+    ...taskPageSidebars,
     '/topic_discussion/intro.md': [
       { text: '查看新版专题总览', link: '/learn/topics' },
     ],
@@ -57,6 +62,12 @@ export default defineConfig({
   description: "大模型训练、推理与优化原理",
   base: baseConfig,
   ignoreDeadLinks: true,
+  transformPageData(page) {
+    if (hasChapterOutline(page.relativePath)) page.frontmatter.outline = [2, 3]
+    if (/^(?:0[0-5]_[^/]+|topic_discussion)\//.test(page.relativePath)) {
+      page.frontmatter.pageClass = [page.frontmatter.pageClass, 'tutorial-reading-page'].filter(Boolean).join(' ')
+    }
+  },
   buildEnd({ outDir }) {
     const coursePages = parts.flatMap(part => [
       partRoute(part.number),
@@ -68,10 +79,22 @@ export default defineConfig({
     if (missing.length) {
       throw new Error(`Missing generated course pages: ${missing.join(', ')}`)
     }
+    checkTopicTasks(outDir, baseConfig)
   },
   markdown: {
     math: true,
     config(md) {
+      configureChapterPresentation(md)
+      md.core.ruler.after('inline', 'topic_task_titles', ({ env, tokens }) => {
+        if (!/^topic_discussion\/[^/]+\/intro\.md$/.test(env.relativePath ?? '')) return
+        tokens.forEach((token, index) => {
+          if (tokens[index - 1]?.type !== 'td_open') return
+          const link = token.children
+          if (link?.length !== 3 || link[0].type !== 'link_open' || link[1].type !== 'text') return
+          const title = taskTitles.get(link[0].attrGet('href') ?? '')
+          if (title) link[1].content = title
+        })
+      })
       const defaultFence = md.renderer.rules.fence
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
         const token = tokens[idx]
@@ -92,7 +115,7 @@ export default defineConfig({
     nav: [
       { text: '教程首页', link: '/' },
       { text: '按 Part 学习', link: '/#按-part-学习', activeMatch: '^/(?:0[0-5]_|learn/(?:part-|group-))' },
-      { text: '按方向学习', link: '/learn/topics', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
+      { text: '按方向学习', link: '/#按方向学习', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
       { component: 'TutorialLocation' },
     ],
     sidebar: createSidebars([

@@ -2,41 +2,24 @@
 layout: page
 sidebar: false
 title: 后训练优化
-description: 从想改变的模型行为出发，选择监督、偏好或奖励信号，再用独立评测检验改动。
+description: 这条路线比较示范、偏好和奖励怎样改变模型的回答，并用独立评测检查效果。
 footer: false
 ---
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
+
+const folder = 'post_training_optimization'
 
 const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "跨 Part 学习路线",
   "title": "后训练优化",
-  "description": "从想改变的模型行为出发，选择监督、偏好或奖励信号，再用独立评测检验改动。",
-  "start": {
-    "title": "SFT 数据与损失",
-    "href": "/topic_discussion/post_training_optimization/01_sft_data_and_loss.html",
-    "description": "先看哪些词元参与监督，以及如何核对训练样本与损失。"
-  },
+  "description": "这条路线比较示范、偏好和奖励怎样改变模型的回答，并用独立评测检查效果。",
+  "start": topicTaskEntry(folder, 0, '一组复现的失败样本用于比较提示、检索、工具和参数更新。'),
   "intro": "/topic_discussion/post_training_optimization/intro.html",
-  "next": [
-    {
-      "title": "选 LoRA 的更新范围",
-      "href": "/topic_discussion/post_training_optimization/02_lora_peft_design.html",
-      "description": "理解可训练参数、注入位置与更新代价。"
-    },
-    {
-      "title": "比较偏好优化与强化学习",
-      "href": "/topic_discussion/post_training_optimization/05_dpo_and_preference_optimization.html",
-      "description": "从成对偏好入手，再按目标了解奖励与在线轨迹。"
-    },
-    {
-      "title": "检查能力回归",
-      "href": "/topic_discussion/post_training_optimization/10_evaluation_and_adoption_decision.html",
-      "description": "使用独立任务集比较收益、失败和回滚条件。"
-    }
-  ],
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "实验环境与预检",
@@ -49,8 +32,8 @@ const page = {
   ],
   "map": {
     "src": "/topic_discussion/post_training_optimization/post_training_roadmap.svg",
-    "alt": "后训练优化学习地图",
-    "caption": "路线图串起训练信号、更新方法与采用判断。"
+    "alt": "后训练路线图，从复测失败到选择改进办法，再做独立评测",
+    "caption": "图中从回答失败的例子出发，比较改提示、接工具和训练模型，并列出每种训练方法用到的反馈。"
   }
 }
 </script>
