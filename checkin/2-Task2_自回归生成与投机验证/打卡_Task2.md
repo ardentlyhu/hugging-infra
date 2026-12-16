@@ -4,7 +4,7 @@
 - **环境**：本地 NVIDIA GPU
 - **系统**：WSL2（Windows + Ubuntu）
 - **关键信息**：RTX 5080 Laptop GPU / 16GB 显存（16303MiB，sm_120，60 SMs），驱动 615.73 / CUDA UMD 13.4；conda `infra`：Python 3.12.12 / torch 2.11.0+cu128（本任务的机制测试与微实验在 CPU 上执行，不依赖 GPU）
-- **AI 比例 : 人工比例**：<按实际情况填写>
+- **AI 比例 : 人工比例**：8:2
 - **任务题号**：4.1（1）（2）（3）+ 4.2（1）（2）+ 4.3（1）（2）
 - **当前卡点**：官方 `INF-CUDA-MECHANISM` Profile 未注册，INF-PROPOSAL Step5 `real_gpu` 门禁未过，保持 `dry_run`；机制测试与 CPU 微实验已全部完成。
 
