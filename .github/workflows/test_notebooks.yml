@@ -46,6 +46,9 @@ jobs:
         pip install -r requirements.txt
         pip install nbconvert termcolor
         
+    - name: Test LLaMA3 training alignment (CPU-only)
+      run: python -m unittest tools.tests.test_llama3_training_alignment
+
     - name: Check shared contracts and project structure (CPU-only)
       run: >-
         python -m unittest
