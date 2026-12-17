@@ -452,9 +452,12 @@ def build_toy_batch(
         labels: [batch_size, seq_len]
     """
     # 一个极小的 next-token toy batch，用来演示最小训练闭环。
-    # input_ids 与 labels 保留同一序列；next-token 移位统一在 train_one_step 中完成，避免重复移位。
+    # input_ids 是模型输入
     input_ids = torch.randint(0, vocab_size, (batch_size, seq_len), device=device)
-    labels = input_ids.clone()
+    # labels 是 input_ids 的简单右移版本
+    labels = torch.roll(input_ids, shifts=-1, dims=1)
+    # 将最后一个位置的标签设为 0（避免越界，实际训练中会 mask 掉）
+    labels[:, -1] = 0
     return input_ids, labels
 
 
