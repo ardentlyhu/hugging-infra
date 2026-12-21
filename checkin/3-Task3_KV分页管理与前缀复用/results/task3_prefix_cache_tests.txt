@@ -1,0 +1,8 @@
+===== 24_Prefix_Cache_Matching_and_Reuse.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/3-Task3_KV分页管理与前缀复用/fill_and_run_task3.py
+[cell 3] OK
+[cell 4] OK（TODO 已补全）
+[cell 6] OK
+✅ PrefixCacheManager 机制测试通过
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/24_Prefix_Cache_Matching_and_Reuse.ipynb
