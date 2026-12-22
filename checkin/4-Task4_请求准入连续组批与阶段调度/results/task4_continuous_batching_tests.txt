@@ -1,0 +1,9 @@
+===== INF-CONTINUOUS-BATCHING_Continuous_Batching.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/4-Task4_请求准入连续组批与阶段调度/fill_and_run_task4.py
+[cell 6] OK
+[cell 7] OK（TODO 已补全）
+[cell 9] OK
+✅ Continuous Batching 机制测试通过
+[边界] cell12 参考实现区未执行未改动；Step5（cell15/17/19）未执行：dry_run 也会向仓库写结果 JSON，real_backend 需已启动 vLLM 服务，保持原样。
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/INF-CONTINUOUS-BATCHING_Continuous_Batching.ipynb

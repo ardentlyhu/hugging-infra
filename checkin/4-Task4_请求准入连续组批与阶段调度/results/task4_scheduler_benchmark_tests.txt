@@ -1,0 +1,23 @@
+===== 70_Serving_Scheduler_Benchmark.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/4-Task4_请求准入连续组批与阶段调度/fill_and_run_task4.py
+[cell 7] OK
+[cell 8] OK（TODO 已补全）
+[cell 10] OK
+测试通过：调度对照契约、请求轨迹与采用状态均通过。
+[cell 18] OK（Step5 默认 dry/只读段）
+[cell 20] OK（Step5 默认 dry/只读段）
+{
+  "profile_id": "INF-VLLM-011-CU128",
+  "python": "/home/hu/infra/codex_infra/envs/infra/bin/python",
+  "torch": "2.11.0+cu128",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "gpu_memory_gb": 15.89,
+  "vllm_command": null,
+  "workload_exists": true
+}
+[cell 22] OK（Step5 默认 dry/只读段）
+{'request_ids': ['interactive-01', 'batch-01', 'interactive-02', 'batch-02', 'interactive-03', 'batch-03', 'interactive-04', 'batch-04'], 'priority_levels': [0, 5], 'groups': ({'name': 'g0_fcfs', 'role': 'baseline', 'scheduler_policy': 'fcfs', 'send_priority': False}, {'name': 'g1_priority', 'role': 'candidate', 'scheduler_policy': 'priority', 'send_priority': True}), 'result_paths': {'g0_fcfs': '/home/hu/infra/codex_infra/hugging-infra/benchmarks/results/70_serving_scheduler/g0_fcfs_rtx5070ti_scheduler_priority_v4.json', 'g1_priority': '/home/hu/infra/codex_infra/hugging-infra/benchmarks/results/70_serving_scheduler/g1_priority_rtx5070ti_scheduler_priority_v4.json'}}
+[边界] cell13 参考实现区未执行未改动；Step5 仅执行 CPU 安全只读段：cell18 配置（RUN_REAL_BACKEND=False）、cell20 只读预检、cell22 配对检查；cell24/26/28/29 需启动 vLLM 服务及其结果 JSON，保持默认不执行、不伪造输出。
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/70_Serving_Scheduler_Benchmark.ipynb

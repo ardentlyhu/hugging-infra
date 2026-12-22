@@ -1,0 +1,9 @@
+===== 36_Decode_Scheduling.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/4-Task4_请求准入连续组批与阶段调度/fill_and_run_task4.py
+[cell 3] OK
+[cell 4] OK（TODO 已补全）
+[cell 6] OK
+✅ DecodeSchedulerSim 机制测试通过：排序、公平性、准入、抢占、恢复和 deadline 均通过。
+[边界] cell9 参考实现区未执行未改动；本 notebook 无 Step5 代码段。
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/36_Decode_Scheduling.ipynb

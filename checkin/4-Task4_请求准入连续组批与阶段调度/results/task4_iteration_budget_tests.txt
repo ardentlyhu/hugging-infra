@@ -1,0 +1,14 @@
+===== INF-ITERATION-BUDGET_Serving_Iteration_Cost_and_Batch_Bounds.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/4-Task4_请求准入连续组批与阶段调度/fill_and_run_task4.py
+[cell 6] OK
+[cell 7] OK（TODO 已补全）
+[cell 9] OK
+PASS: 迭代成本、五类上界与保守批量扫描测试通过。
+[cell 15] OK（Step5 默认 dry/只读段）
+[cell 17] OK（Step5 默认 dry/只读段）
+[cell 17 result] {'status': 'skipped', 'failure': "set RUN_MODE='real_gpu' after INF-CUDA-MECHANISM preflight"}
+[cell 19] OK（Step5 默认 dry/只读段）
+[cell 19 result] ({'schema_version': None, 'status': 'skipped', 'failure': "set RUN_MODE='real_gpu' after INF-CUDA-MECHANISM preflight", 'model': None, 'hardware': None, 'workload': None, 'evidence_level': None, 'decision': 'rerun'}, [])
+[边界] cell12 参考实现区未执行未改动；Step5 保持 RUN_MODE=dry_run（cell17 返回 skipped，未触碰 CUDA、未写结果 JSON）；未改 real_gpu。
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/INF-ITERATION-BUDGET_Serving_Iteration_Cost_and_Batch_Bounds.ipynb
