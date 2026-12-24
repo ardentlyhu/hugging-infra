@@ -1,0 +1,10 @@
+===== 54_KV_Cache_Quantization_Strategies.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/5-Task5_权重激活与KV低精度执行/fill_and_run_task5.py
+[cell 7] OK
+[cell 8] OK（TODO 已补全）
+[cell 10] OK
+✅ KV Cache 策略测试通过：量化轴、追加状态、窗口边界与字节账本均已验证。
+[cell 18] OK（Step5 CPU 安全段）
+[边界] cell13 参考实现区未执行未改动；cell16 框架核对未执行；Step5 仅执行 cell18 纯配置（RUN_MODE=dry_run，不下载模型）；cell20/22 未执行：dry_run 也会向仓库写结果 JSON，real_gpu 需 Q-CUDA-MECHANISM 预检、Transformers 真实缓存与模型下载，保持默认不执行、不伪造输出。
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/54_KV_Cache_Quantization_Strategies.ipynb

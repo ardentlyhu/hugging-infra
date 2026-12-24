@@ -1,0 +1,10 @@
+===== 40_GPTQ_and_AWQ_Weight_Quantization.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/5-Task5_权重激活与KV低精度执行/fill_and_run_task5.py
+[cell 7] OK
+[cell 8] OK（TODO 已补全）
+[cell 10] OK
+✅ GPTQ/AWQ 机制测试通过：统计、分组、显著通道、误差代理与 artifact 均已验证。
+[cell 17] OK（Step5 CPU 安全段）
+[边界] cell12 参考实现区未执行未改动；cell15 框架核对未执行；Step5 仅执行 cell17 纯配置（RUN_MODE=dry_run，不下载模型）；cell19/21 未执行：dry_run 也会向仓库写结果 JSON 与产物目录，real_gpu 需 Q-CUDA-MECHANISM 预检、LLM Compressor 与模型/数据下载，保持默认不执行、不伪造输出。
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/40_GPTQ_and_AWQ_Weight_Quantization.ipynb

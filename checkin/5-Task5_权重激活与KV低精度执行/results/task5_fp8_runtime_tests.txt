@@ -1,0 +1,10 @@
+===== 41_FP8_Runtime_Low_Precision_Paths.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/5-Task5_权重激活与KV低精度执行/fill_and_run_task5.py
+[cell 7] OK
+[cell 8] OK（TODO 已补全）
+[cell 9] OK
+✅ FP8 运行时机制测试通过：scale、格式舍入、误差和路径 gate 均已验证。
+[cell 15] OK（Step5 CPU 安全段）
+[边界] cell12 参考实现区未执行未改动；Step5 仅执行 cell15 纯配置（RUN_MODE=dry_run）；cell17/19 未执行：dry_run 也会向仓库写结果 JSON，real_gpu 需 Q-CUDA-MECHANISM 预检与 CUDA，保持默认不执行、不伪造输出。
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/41_FP8_Runtime_Low_Precision_Paths.ipynb

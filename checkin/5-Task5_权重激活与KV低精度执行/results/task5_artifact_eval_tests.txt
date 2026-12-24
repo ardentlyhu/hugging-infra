@@ -1,0 +1,28 @@
+===== 82_Quantization_Artifact_Evaluation_Project.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/5-Task5_权重激活与KV低精度执行/fill_and_run_task5.py
+[cell 7] OK
+[cell 8] OK（TODO 已补全）
+[cell 10] OK
+测试通过：候选契约、数据与质量证据、真实加载决策相互一致。
+[cell 15] OK（Step5 CPU 安全段）
+[cell 17] OK（Step5 CPU 安全段）
+{
+  "ready": false,
+  "issues": [
+    "cannot read evidence /home/hu/infra/codex_infra/hugging-infra/benchmarks/results/40_llmcompressor_gptq_awq_replace_with_upstream_label.json: [Errno 2] No such file or directory: '/home/hu/infra/codex_infra/hugging-infra/benchmarks/results/40_llmcompressor_gptq_awq_replace_with_upstream_label.json'"
+  ],
+  "profile": "INF-VLLM-011-CU128",
+  "gpu_preflight_executed": false,
+  "inputs": null
+}
+[cell 19] OK（Step5 CPU 安全段）
+{'contract': {'ready': False, 'issues': ["cannot read evidence /home/hu/infra/codex_infra/hugging-infra/benchmarks/results/40_llmcompressor_gptq_awq_replace_with_upstream_label.json: [Errno 2] No such file or directory: '/home/hu/infra/codex_infra/hugging-infra/benchmarks/results/40_llmcompressor_gptq_awq_replace_with_upstream_label.json'"]}, 'evidence': {'ready': False, 'issues': ["cannot read evidence /home/hu/infra/codex_infra/hugging-infra/benchmarks/results/40_llmcompressor_gptq_awq_replace_with_upstream_label.json: [Errno 2] No such file or directory: '/home/hu/infra/codex_infra/hugging-infra/benchmarks/results/40_llmcompressor_gptq_awq_replace_with_upstream_label.json'"]}, 'decision': {'decision': 'pending', 'reason': '先按5.2的问题修复来源'}}
+[cell 21] OK（Step5 CPU 安全段）
+{'status': 'skipped', 'stage': 'prepare', 'reason': '本阶段不执行真实加载'}
+[cell 23] OK（Step5 CPU 安全段）
+{'status': 'blocked', 'decision': {'decision': 'pending'}, 'evidence': None, 'issues': ["cannot read evidence /home/hu/infra/codex_infra/hugging-infra/benchmarks/results/40_llmcompressor_gptq_awq_replace_with_upstream_label.json: [Errno 2] No such file or directory: '/home/hu/infra/codex_infra/hugging-infra/benchmarks/results/40_llmcompressor_gptq_awq_replace_with_upstream_label.json'"], 'next_action': None}
+[cell 25] OK（Step5 CPU 安全段）
+{'status': 'skipped', 'stage': 'prepare', 'reason': '只有close生成最终报告、交接和登记回执'}
+[边界] cell12 参考实现区未执行未改动；Step5 执行 cell15/17/19/21/23/25：RUN_STAGE=prepare 只读预检，上游 40 节 real_gpu 结果缺失使 prepared.ready=False，5.3 走 pending 分支、5.4/5.6 输出 skipped、5.5 输出 blocked；未执行真实加载、未调用 GPU 预检、未向仓库写任何 JSON。measure/close 阶段保持默认不执行。
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/82_Quantization_Artifact_Evaluation_Project.ipynb
