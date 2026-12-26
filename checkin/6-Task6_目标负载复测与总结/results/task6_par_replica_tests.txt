@@ -1,0 +1,15 @@
+===== 02_PyTorch_Algorithms/PAR-REPLICA_Serving_Replica_Routing.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/6-Task6_目标负载复测与总结/fill_and_run_task6.py
+[cell 7] OK
+[cell 8] OK（TODO 已补全）
+[cell 10] OK
+✅ Serving 副本选择、时间线与策略对照验证通过。
+[cell 16] OK（Step5 dry_run CPU 安全段）
+{'run_mode': 'dry_run', 'profile': 'PAR-CUDA-MECHANISM', 'replicas': 2, 'compute_dim': 768, 'result': '/home/hu/infra/codex_infra/hugging-infra/benchmarks/results/par_replica_routing_default.json'}
+[cell 18] OK（Step5 dry_run CPU 安全段）
+dry_run：完成配置检查后，将 RUN_MODE 改为 real_gpu 再执行 5.2。
+[cell 21] OK（Step5 dry_run CPU 安全段）
+尚无 Replica Routing 结果：/home/hu/infra/codex_infra/hugging-infra/benchmarks/results/par_replica_routing_default.json
+[边界] cell13 参考实现区未执行未改动；Step5 按默认 dry_run 执行 cell16/18/21：cell16 仅打印配置，cell18 走 dry_run 分支未启动 torchrun/GPU，cell21 只读检查结果 JSON（不存在则打印提示）；RUN_MODE 保持 dry_run，real_gpu 段未执行，未向仓库写任何 JSON，未下载模型。
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/PAR-REPLICA_Serving_Replica_Routing.ipynb

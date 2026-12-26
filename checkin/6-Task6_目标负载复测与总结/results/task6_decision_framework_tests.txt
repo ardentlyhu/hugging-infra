@@ -1,0 +1,21 @@
+===== 01_Hardware_Math_and_Systems/26_Parallel_Strategy_Decision_Framework.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/6-Task6_目标负载复测与总结/fill_and_run_task6.py
+[cell 4] OK（无 TODO，原样执行）
+可单卡容纳： {'required_gib': 19.0, 'device_memory_gib': 24.0, 'headroom_gib': 5.0, 'fits_one_device': True}
+存在容量缺口： {'required_gib': 29.0, 'device_memory_gib': 24.0, 'headroom_gib': -5.0, 'fits_one_device': False}
+[cell 7] OK（无 TODO，原样执行）
+低频大载荷： {'payload_per_call_mib': 256, 'calls_per_step': 1, 'total_payload_mib': 256, 'transfer_ms': 2.5, 'latency_ms': 0.005, 'lower_bound_ms': 2.505}
+高频小载荷： {'payload_per_call_mib': 32, 'calls_per_step': 8, 'total_payload_mib': 256, 'transfer_ms': 2.5, 'latency_ms': 0.04, 'lower_bound_ms': 2.54}
+[cell 10] OK（无 TODO，原样执行）
+{'name': 'DP', 'conditions_met': False, 'reasons': ['per-rank memory exceeds device memory']}
+{'name': 'ZeRO-3', 'conditions_met': True, 'reasons': []}
+{'name': 'TP', 'conditions_met': True, 'reasons': []}
+{'name': 'EP', 'conditions_met': False, 'reasons': ['model structure is unsupported']}
+[cell 13] OK（无 TODO，原样执行）
+{'required_ranks': 16, 'valid': True, 'issues': []}
+{'required_ranks': 16, 'valid': False, 'issues': ['requires 16 ranks but only 8 are available']}
+{'required_ranks': 2, 'valid': False, 'issues': ['EP degree greater than 1 requires an MoE model']}
+{'required_ranks': None, 'valid': False, 'issues': ['需要实际进程组映射']}
+[边界] 本 notebook 无 TODO：cell4/7/10/13 为已实现的练习函数与断言，source 逐字未改，仅逐 cell CPU 真实执行并写回输出，全部断言通过；无 GPU、无下载、不写 JSON。
+已写回 /home/hu/infra/codex_infra/hugging-infra/01_Hardware_Math_and_Systems/26_Parallel_Strategy_Decision_Framework.ipynb

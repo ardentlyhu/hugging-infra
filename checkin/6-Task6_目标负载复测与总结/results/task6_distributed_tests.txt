@@ -1,0 +1,9 @@
+===== 02_PyTorch_Algorithms/81_Distributed_Inference_Project.ipynb =====
+Python 3.12.12 · torch 2.11.0+cu128 · CPU 机制测试（不依赖 GPU）
+$ python checkin/6-Task6_目标负载复测与总结/fill_and_run_task6.py
+[cell 9] OK
+[cell 10] OK（TODO 已补全）
+[cell 12] OK
+✅ 请求阶段成本、路由模拟与候选筛选通过基础校验。
+[边界] cell15 参考实现区未执行未改动；Step5（cell18-26）全部保持默认不执行：RUN_GPU_EXPERIMENT=False、G0/G1/G2 命令为空，需多卡环境与真实 vLLM/SGLang backend；未启动服务、未下载模型、未向仓库写任何 JSON。
+已写回 /home/hu/infra/codex_infra/hugging-infra/02_PyTorch_Algorithms/81_Distributed_Inference_Project.ipynb
